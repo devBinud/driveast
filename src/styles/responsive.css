@@ -1,0 +1,262 @@
+/* ============================================
+   DRIVEAST — RESPONSIVE STYLES
+   Mobile-first complete overhaul
+   ============================================ */
+
+/* ══════════════════════════════════════
+   TABLET ≤ 1024px
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  :root { --sidebar-width: 220px; }
+
+  .page-content  { padding: var(--space-5) var(--space-6); }
+  .app-footer    { padding: var(--space-4) var(--space-6); }
+  .navbar        { padding: 0 var(--space-6); }
+}
+
+/* ══════════════════════════════════════
+   MOBILE ≤ 768px
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* ── Layout ── */
+  .main-content  { margin-left: 0 !important; }
+
+  .page-content {
+    padding: var(--space-4) var(--space-4);
+    margin-top: var(--navbar-height);
+  }
+
+  .page-content-full {
+    margin-top: var(--navbar-height);
+    height: calc(100vh - var(--navbar-height));
+  }
+
+  /* ── Navbar ── */
+  .navbar {
+    left: 0 !important;
+    padding: 0 var(--space-4);
+  }
+
+  .navbar-page-title { font-size: var(--text-base); }
+
+  /* ── Hamburger visible ── */
+  .mobile-menu-btn { display: flex !important; }
+
+  /* ── Sidebar overlay ── */
+  .sidebar-overlay.open { display: block; }
+
+  /* ── Sidebar drawer ── */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    z-index: var(--z-sticky);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .sidebar.sidebar-mobile-open { transform: translateX(0); }
+
+  /* ── Page header ── */
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .page-header .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Cards ── */
+  .card {
+    border-radius: var(--radius-lg);
+    padding: var(--space-4);
+  }
+
+  /* ── Tables ── */
+  .table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-lg);
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-3);
+    white-space: nowrap;
+    font-size: var(--text-xs);
+  }
+
+  /* ── Modals — bottom sheet ── */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .modal {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding: var(--space-6) var(--space-5);
+    max-width: 100%;
+    width: 100%;
+    animation: slideUpMobile 250ms cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  @keyframes slideUpMobile {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  /* ── Footer ── */
+  .app-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-4);
+    gap: var(--space-1);
+  }
+
+  /* ── Enquiry form ── */
+  .enq-layout          { grid-template-columns: 1fr !important; }
+  .enq-grid            { grid-template-columns: 1fr !important; }
+  .enq-col-side        { position: static !important; }
+
+  /* ── Dashboard grids ── */
+  .dash-stats-grid     { grid-template-columns: 1fr 1fr !important; }
+  .dash-content-grid   { grid-template-columns: 1fr !important; }
+
+  /* ── Login ── */
+  .login-left  { display: none; }
+  .login-right { width: 100%; border-left: none; padding: var(--space-6) var(--space-5); }
+
+  /* ══════════════════════════════════════
+     CHAT — MOBILE HISTORY DRAWER
+  ══════════════════════════════════════ */
+
+  /* Hide static sidebar, show as drawer */
+  .chat-history {
+    display: none;
+    position: fixed;
+    top: var(--navbar-height);
+    left: 0;
+    height: calc(100vh - var(--navbar-height));
+    width: 280px;
+    z-index: 500;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+    box-shadow: var(--shadow-xl);
+    flex-direction: column;
+    background: var(--color-surface);
+  }
+
+  .chat-history.chat-history-open {
+    display: flex;
+    transform: translateX(0);
+  }
+
+  /* Dark overlay behind drawer */
+  .chat-history-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14,12,40,0.45);
+    backdrop-filter: blur(2px);
+    z-index: 499;
+  }
+
+  /* Close X button inside drawer header */
+  .chat-history-close-btn {
+    display: flex !important;
+  }
+
+  /* Mobile top bar above chat — shows toggle + new */
+  .chat-mobile-bar {
+    display: flex !important;
+  }
+
+  /* Chat layout adjustments */
+  .chat-layout {
+    flex-direction: column;
+  }
+
+  .chat-messages {
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .chat-input-area {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+
+  .chat-empty {
+    padding: var(--space-6) var(--space-3);
+    justify-content: flex-start;
+    padding-top: var(--space-8);
+  }
+
+  .chat-empty-title    { font-size: var(--text-xl); }
+  .chat-empty-sub      { font-size: var(--text-xs); margin-bottom: var(--space-4); max-width: 100%; }
+  .chat-empty-orb      { width: 52px; height: 52px; margin-bottom: var(--space-3); }
+
+  .chat-suggestions {
+    gap: var(--space-2);
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .chat-suggestion-chip {
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-3);
+    white-space: normal;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  .chat-example-hint {
+    max-width: 100%;
+    width: 100%;
+    padding: var(--space-3) var(--space-3);
+    margin-bottom: var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .chat-example-text {
+    font-size: 0.7rem;
+    word-break: break-word;
+  }
+
+  .chat-format-guide   { max-width: 100%; }
+  .chat-format-template { padding: var(--space-3); font-size: var(--text-xs); }
+  .chat-format-fields  { padding: var(--space-3); }
+  .chat-thread         { max-width: 100%; }
+  .chat-bubble-col     { max-width: 88%; }
+  .chat-confirm-card   { max-width: 100%; }
+
+  .chat-confirm-actions {
+    flex-direction: column;
+  }
+
+  .chat-confirm-btn { height: 40px; }
+
+  .chat-input-box {
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  }
+}
+
+/* ══════════════════════════════════════
+   SMALL MOBILE ≤ 480px
+══════════════════════════════════════ */
+@media (max-width: 480px) {
+  :root { --navbar-height: 56px; }
+
+  .page-content        { padding: var(--space-3) var(--space-3); }
+  .page-title          { font-size: var(--text-xl); }
+  .dash-stats-grid     { grid-template-columns: 1fr !important; }
+  .btn-lg              { height: 44px; font-size: var(--text-sm); }
+  .chat-input-hint     { display: none; }
+  .table-hide-mobile   { display: none; }
+
+  .navbar-search,
+  .navbar-divider      { display: none !important; }
+}
