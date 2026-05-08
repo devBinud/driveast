@@ -3,11 +3,13 @@ import { useNavigate } from "react-router-dom";
 import {
   Plus, Search, Phone, MapPin, Calendar,
   MoreHorizontal, Pencil, Trash2, CheckCircle2,
-  ChevronDown,
+  ChevronDown, CalendarCheck,
 } from "lucide-react";
 import useEnquiries from "../../hooks/useEnquiries";
 import { deleteEnquiry, updateEnquiry } from "../../services/enquiryService";
-import { ENQUIRY_STATUS } from "../../utils/constants";
+import { addReminder } from "../../services/reminderService";
+import { addBooking } from "../../services/bookingService";
+import { ENQUIRY_STATUS, BOOKING_STATUS } from "../../utils/constants";
 import { openWhatsApp } from "../../utils/whatsapp";
 import "./enquiry.css";
 
@@ -177,6 +179,43 @@ const Enquiries = () => {
 
   const handleStatusChange = async (id, newStatus) => {
     await updateEnquiry(id, { status: newStatus });
+    // AUTO: create reminder when status → Follow Up
+    if (newStatus === ENQUIRY_STATUS.FOLLOW_UP) {
+      const enq = enquiries.find((e) => e.id === id);
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      await addReminder({
+        title:        `Follow up: ${enq?.customerName}`,
+        customerName: enq?.customerName || "",
+        phone:        enq?.phone || "",
+        dueDate:      tomorrow.toISOString().split("T")[0],
+        dueTime:      "10:00",
+        notes:        `Enquiry: ${enq?.pickup} → ${enq?.destination}`,
+        enquiryId:    id,
+        done:         false,
+      });
+    }
+    // AUTO: create booking when status → Confirmed
+    if (newStatus === ENQUIRY_STATUS.CONFIRMED) {
+      const enq = enquiries.find((e) => e.id === id);
+      if (enq) {
+        await addBooking({
+          customerName:  enq.customerName,
+          customerPhone: enq.phone,
+          pickup:        enq.pickup,
+          destination:   enq.destination,
+          tripDate:      enq.tripDate,
+          tripTime:      enq.tripTime,
+          tripType:      enq.tripType,
+          vehicleType:   enq.vehicleType,
+          passengers:    enq.passengers,
+          fare:          enq.estimatedFare,
+          notes:         enq.notes,
+          enquiryId:     id,
+          status:        BOOKING_STATUS.PENDING,
+        });
+      }
+    }
   };
 
   return (
@@ -335,7 +374,17 @@ const Enquiries = () => {
                         >
                           <Pencil size={14} strokeWidth={1.8} />
                         </button>
-
+                        {/* Create booking shortcut for confirmed */}
+                        {e.status === ENQUIRY_STATUS.CONFIRMED && (
+                          <button
+                            className="btn btn-secondary btn-sm"
+                            title="Create Booking"
+                            onClick={() => navigate(`/bookings/new?from=${e.id}`)}
+                            style={{ gap: 4, fontSize: "var(--text-xs)" }}
+                          >
+                            <CalendarCheck size={12} strokeWidth={2} /> Book
+                          </button>
+                        )}
                         {/* More menu */}
                         <ActionMenu
                           enquiry={e}

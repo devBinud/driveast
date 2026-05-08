@@ -1,0 +1,51 @@
+/* ── Booking action menu ── */
+.bkg-action-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  min-width: 190px;
+  z-index: 9999;
+  overflow: hidden;
+  animation: slideUp 150ms ease;
+}
+
+.bkg-action-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-family: var(--font-display);
+  font-weight: var(--font-medium);
+  color: var(--color-text-secondary);
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.bkg-action-item:hover { background: var(--color-surface-2); color: var(--color-text-primary); }
+
+.bkg-action-divider {
+  font-size: 0.6rem;
+  font-weight: var(--font-bold);
+  font-family: var(--font-display);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-2) var(--space-4) var(--space-1);
+  border-top: 1px solid var(--color-border-light);
+  margin-top: var(--space-1);
+}
+
+.bkg-action-wa { color: #16a34a; }
+.bkg-action-wa:hover { background: #dcfce7; color: #15803d; }
+
+.bkg-action-delete { color: var(--color-danger); border-top: 1px solid var(--color-border-light); margin-top: var(--space-1); }
+.bkg-action-delete:hover { background: var(--color-danger-bg); }

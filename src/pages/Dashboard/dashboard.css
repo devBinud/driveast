@@ -1,0 +1,15 @@
+/* ── Dashboard metric card ── */
+.dash-metric-card {
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.dash-metric-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .dash-metric-row {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -29,6 +29,8 @@ const TRIP_TYPES    = ["One Way", "Round Trip", "Multi-Day", "Local"];
 const VEHICLE_TYPES = ["Sedan", "SUV", "Innova", "Tempo Traveller", "Bus", "Any"];
 const SOURCES       = ["Direct Call", "WhatsApp", "Website", "Referral", "Walk-in", "Other"];
 
+const sanitizePhone = (val) => val.replace(/\D/g, "").slice(0, 10);
+
 /* ── Reusable field wrapper ── */
 const Field = ({ label, required, error, children, span }) => (
   <div className={`enq-field${span ? " enq-field-span" : ""}`}>
@@ -60,13 +62,18 @@ const NewEnquiry = () => {
     if (errors[key]) setErrors((e) => ({ ...e, [key]: "" }));
   };
 
+  const setPhone = (key, val) => set(key, sanitizePhone(val));
+
   const validate = () => {
     const e = {};
-    if (!form.customerName.trim()) e.customerName = "Required";
-    if (!form.phone.trim())        e.phone        = "Required";
-    if (!form.pickup.trim())       e.pickup       = "Required";
-    if (!form.destination.trim())  e.destination  = "Required";
-    if (!form.tripDate)            e.tripDate     = "Required";
+    if (!form.customerName.trim())           e.customerName = "Required";
+    if (!form.phone.trim())                  e.phone        = "Required";
+    else if (form.phone.length !== 10)       e.phone        = "Enter a valid 10-digit number";
+    if (form.alternatePhone && form.alternatePhone.length !== 10)
+                                             e.alternatePhone = "Enter a valid 10-digit number";
+    if (!form.pickup.trim())                 e.pickup       = "Required";
+    if (!form.destination.trim())            e.destination  = "Required";
+    if (!form.tripDate)                      e.tripDate     = "Required";
     return e;
   };
 
@@ -160,21 +167,28 @@ const NewEnquiry = () => {
                       className={`enq-input icon${errors.phone ? " error" : ""}`}
                       placeholder="+91 98765 43210"
                       type="tel"
+                      maxLength={10}
                       value={form.phone}
-                      onChange={(e) => set("phone", e.target.value)}
+                      onChange={(e) => setPhone("phone", e.target.value)}
                     />
                   </div>
+                  {form.phone.length > 0 && (
+                    <p style={{ fontSize: "var(--text-xs)", color: form.phone.length === 10 ? "var(--color-success)" : "var(--color-text-muted)", marginTop: 2 }}>
+                      {form.phone.length}/10 digits
+                    </p>
+                  )}
                 </Field>
 
-                <Field label="Alternate Phone">
+                <Field label="Alternate Phone" error={errors.alternatePhone}>
                   <div className="enq-input-wrap">
                     <Phone size={13} className="enq-input-icon" />
                     <input
-                      className="enq-input icon"
+                      className={`enq-input icon${errors.alternatePhone ? " error" : ""}`}
                       placeholder="Optional"
                       type="tel"
+                      maxLength={10}
                       value={form.alternatePhone}
-                      onChange={(e) => set("alternatePhone", e.target.value)}
+                      onChange={(e) => setPhone("alternatePhone", e.target.value)}
                     />
                   </div>
                 </Field>

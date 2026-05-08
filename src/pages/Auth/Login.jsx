@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff, LogIn, AlertCircle, Lock } from "lucide-react";
 import { loginWithEmail } from "../../firebase/auth";
-import logo from "../../assets/logo.jpg";
+import logo from "../../assets/logo.png";
 import "./login.css";
 
 const Login = () => {
@@ -19,6 +19,7 @@ const Login = () => {
     setLoading(true);
     try {
       await loginWithEmail(email, password);
+      localStorage.setItem("driveast_login_time", Date.now().toString());
       navigate("/");
     } catch (err) {
       switch (err.code) {

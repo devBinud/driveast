@@ -1,0 +1,124 @@
+/* ── Reminder list ── */
+.rmdr-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.rmdr-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-xs);
+  transition: all var(--transition-fast);
+}
+
+.rmdr-item:hover { box-shadow: var(--shadow-sm); }
+
+.rmdr-item.rmdr-overdue {
+  border-color: var(--color-danger);
+  background: #fff8f8;
+}
+
+.rmdr-item.rmdr-today {
+  border-color: var(--color-warning);
+  background: #fffbf0;
+}
+
+.rmdr-item.rmdr-done {
+  opacity: 0.5;
+  background: var(--color-surface-2);
+}
+
+/* Check button */
+.rmdr-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all var(--transition-fast);
+  color: #fff;
+}
+
+.rmdr-check:hover {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.rmdr-check.checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+/* Body */
+.rmdr-item-body {
+  flex: 1;
+  overflow: hidden;
+}
+
+.rmdr-item-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+
+.rmdr-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rmdr-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: var(--color-surface-2);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+}
+
+.rmdr-meta-chip.overdue {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-dark);
+  border-color: var(--color-danger);
+  font-weight: var(--font-semibold);
+}
+
+.rmdr-meta-chip.today {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-dark);
+  border-color: var(--color-warning);
+  font-weight: var(--font-semibold);
+}
+
+.rmdr-item-notes {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+  font-style: italic;
+}
+
+/* Actions */
+.rmdr-item-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
