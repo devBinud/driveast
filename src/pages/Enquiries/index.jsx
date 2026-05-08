@@ -291,7 +291,9 @@ const Enquiries = () => {
             </p>
           </div>
         ) : (
-          <div className="table-wrapper" style={{ border: "none", borderRadius: "var(--radius-xl)", overflow: "visible" }}>
+          <>
+          {/* ── Desktop table ── */}
+          <div className="table-wrapper mobile-hide-table" style={{ border: "none", borderRadius: "var(--radius-xl)", overflow: "visible" }}>
             <table className="table">
               <thead>
                 <tr>
@@ -307,7 +309,6 @@ const Enquiries = () => {
               <tbody>
                 {filtered.map((e) => (
                   <tr key={e.id}>
-                    {/* Customer */}
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
                         <div style={{ width: "34px", height: "34px", borderRadius: "var(--radius-full)", background: "var(--color-primary-light)", color: "var(--color-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: "var(--font-bold)", fontSize: "var(--text-sm)", fontFamily: "var(--font-display)", flexShrink: 0 }}>
@@ -321,8 +322,6 @@ const Enquiries = () => {
                         </div>
                       </div>
                     </td>
-
-                    {/* Trip */}
                     <td>
                       <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                         <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-primary)", display: "flex", alignItems: "center", gap: "4px" }}>
@@ -333,8 +332,6 @@ const Enquiries = () => {
                         </p>
                       </div>
                     </td>
-
-                    {/* Date */}
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "4px", fontSize: "var(--text-sm)", color: "var(--color-text-secondary)" }}>
                         <Calendar size={12} strokeWidth={2} />
@@ -342,56 +339,27 @@ const Enquiries = () => {
                       </div>
                       {e.tripTime && <p style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)", marginTop: "2px" }}>{e.tripTime}</p>}
                     </td>
-
-                    {/* Vehicle */}
                     <td>
                       <p style={{ fontSize: "var(--text-sm)", color: "var(--color-text-secondary)" }}>{e.vehicleType || "—"}</p>
                       <p style={{ fontSize: "var(--text-xs)", color: "var(--color-text-muted)" }}>{e.tripType} · {e.passengers} pax</p>
                     </td>
-
-                    {/* Fare */}
                     <td>
                       <p style={{ fontSize: "var(--text-sm)", fontWeight: "var(--font-semibold)", color: "var(--color-text-primary)" }}>
                         {e.estimatedFare ? `₹${Number(e.estimatedFare).toLocaleString("en-IN")}` : "—"}
                       </p>
                     </td>
-
-                    {/* Status */}
-                    <td>
-                      <span className={`badge ${STATUS_BADGE[e.status] ?? "badge-neutral"}`}>
-                        {e.status}
-                      </span>
-                    </td>
-
-                    {/* Actions */}
+                    <td><span className={`badge ${STATUS_BADGE[e.status] ?? "badge-neutral"}`}>{e.status}</span></td>
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
-                        {/* Quick edit */}
-                        <button
-                          className="btn-icon"
-                          title="Edit"
-                          onClick={() => handleEdit(e)}
-                        >
+                        <button className="btn-icon" title="Edit" onClick={() => handleEdit(e)}>
                           <Pencil size={14} strokeWidth={1.8} />
                         </button>
-                        {/* Create booking shortcut for confirmed */}
                         {e.status === ENQUIRY_STATUS.CONFIRMED && (
-                          <button
-                            className="btn btn-secondary btn-sm"
-                            title="Create Booking"
-                            onClick={() => navigate(`/bookings/new?from=${e.id}`)}
-                            style={{ gap: 4, fontSize: "var(--text-xs)" }}
-                          >
+                          <button className="btn btn-secondary btn-sm" title="Create Booking" onClick={() => navigate(`/bookings/new?from=${e.id}`)} style={{ gap: 4, fontSize: "var(--text-xs)" }}>
                             <CalendarCheck size={12} strokeWidth={2} /> Book
                           </button>
                         )}
-                        {/* More menu */}
-                        <ActionMenu
-                          enquiry={e}
-                          onEdit={handleEdit}
-                          onDelete={setDeleteTarget}
-                          onStatusChange={handleStatusChange}
-                        />
+                        <ActionMenu enquiry={e} onEdit={handleEdit} onDelete={setDeleteTarget} onStatusChange={handleStatusChange} />
                       </div>
                     </td>
                   </tr>
@@ -399,6 +367,64 @@ const Enquiries = () => {
               </tbody>
             </table>
           </div>
+
+          {/* ── Mobile card list ── */}
+          <div className="mobile-card-list">
+            {filtered.map((e) => (
+              <div key={e.id} className="mobile-record-card">
+                <div className="mobile-record-top">
+                  <div className="mobile-record-customer">
+                    <div className="mobile-record-avatar">{e.customerName?.[0]?.toUpperCase()}</div>
+                    <div style={{ overflow: "hidden" }}>
+                      <p className="mobile-record-name">{e.customerName}</p>
+                      <p className="mobile-record-phone"><Phone size={10} strokeWidth={2} />{e.phone || "—"}</p>
+                    </div>
+                  </div>
+                  <span className={`badge ${STATUS_BADGE[e.status] ?? "badge-neutral"}`}>{e.status}</span>
+                </div>
+                <div className="mobile-record-rows">
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">From</span>
+                    <span className="mobile-record-val" style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                      <MapPin size={10} strokeWidth={2} style={{ color: "var(--color-success)", flexShrink: 0 }} />{e.pickup || "—"}
+                    </span>
+                  </div>
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">To</span>
+                    <span className="mobile-record-val" style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                      <MapPin size={10} strokeWidth={2} style={{ color: "var(--color-danger)", flexShrink: 0 }} />{e.destination || "—"}
+                    </span>
+                  </div>
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">Date</span>
+                    <span className="mobile-record-val">{e.tripDate ? new Date(e.tripDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}{e.tripTime ? ` · ${e.tripTime}` : ""}</span>
+                  </div>
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">Vehicle</span>
+                    <span className="mobile-record-val">{e.vehicleType || "—"} · {e.passengers} pax</span>
+                  </div>
+                  {e.estimatedFare && (
+                    <div className="mobile-record-row">
+                      <span className="mobile-record-label">Fare</span>
+                      <span className="mobile-record-val" style={{ fontWeight: "var(--font-bold)", color: "var(--color-text-primary)" }}>₹{Number(e.estimatedFare).toLocaleString("en-IN")}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="mobile-record-footer">
+                  <div className="mobile-record-actions">
+                    <button className="btn-icon" title="Edit" onClick={() => handleEdit(e)}><Pencil size={14} strokeWidth={1.8} /></button>
+                    {e.status === ENQUIRY_STATUS.CONFIRMED && (
+                      <button className="btn btn-secondary btn-sm" onClick={() => navigate(`/bookings/new?from=${e.id}`)} style={{ gap: 4 }}>
+                        <CalendarCheck size={12} strokeWidth={2} /> Book
+                      </button>
+                    )}
+                    <ActionMenu enquiry={e} onEdit={handleEdit} onDelete={setDeleteTarget} onStatusChange={handleStatusChange} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          </>
         )}
       </div>
 

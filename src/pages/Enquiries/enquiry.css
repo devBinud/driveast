@@ -365,3 +365,67 @@
   background: var(--color-danger-bg);
   color: var(--color-danger-dark);
 }
+
+/* ══════════════════════════════════════
+   ENQUIRIES TABLE — MOBILE RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Hide table header */
+  .enq-table-head { display: none; }
+
+  /* Each row becomes a card */
+  .enq-table-body tr {
+    display: block;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-3);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .enq-table-body tr:hover {
+    background: var(--color-surface);
+  }
+
+  /* Each cell becomes a block */
+  .enq-table-body td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: var(--text-sm);
+    white-space: normal;
+  }
+
+  .enq-table-body td:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  /* Label before each cell value */
+  .enq-table-body td::before {
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    font-weight: var(--font-bold);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    flex-shrink: 0;
+    margin-right: var(--space-3);
+  }
+
+  /* Customer cell — full width, no label */
+  .enq-table-body td:first-child {
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-2);
+  }
+
+  .enq-table-body td:first-child::before {
+    display: none;
+  }
+}

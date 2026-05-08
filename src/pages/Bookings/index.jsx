@@ -234,17 +234,13 @@ const Bookings = () => {
             <p className="empty-state-desc">{search || statusFilter !== "All" ? "Try adjusting your search." : "Create a booking from a confirmed enquiry."}</p>
           </div>
         ) : (
-          <div className="table-wrapper" style={{ border: "none", borderRadius: "var(--radius-xl)", overflow: "visible" }}>
+          <>
+          {/* ── Desktop table ── */}
+          <div className="table-wrapper mobile-hide-table" style={{ border: "none", borderRadius: "var(--radius-xl)", overflow: "visible" }}>
             <table className="table">
               <thead>
                 <tr>
-                  <th>Customer</th>
-                  <th>Trip</th>
-                  <th>Date</th>
-                  <th>Driver</th>
-                  <th>Fare</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th>Customer</th><th>Trip</th><th>Date</th><th>Driver</th><th>Fare</th><th>Status</th><th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -284,43 +280,13 @@ const Bookings = () => {
                         </button>
                       )}
                     </td>
-                    <td>
-                      <p style={{ fontSize: "var(--text-sm)", fontWeight: "var(--font-semibold)" }}>
-                        {b.fare ? `₹${Number(b.fare).toLocaleString("en-IN")}` : "—"}
-                      </p>
-                    </td>
+                    <td><p style={{ fontSize: "var(--text-sm)", fontWeight: "var(--font-semibold)" }}>{b.fare ? `₹${Number(b.fare).toLocaleString("en-IN")}` : "—"}</p></td>
                     <td><span className={`badge ${STATUS_BADGE[b.status] ?? "badge-neutral"}`}>{b.status}</span></td>
                     <td>
                       <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)" }}>
                         <button className="btn-icon" title="Edit" onClick={() => navigate(`/bookings/edit/${b.id}`)}><Pencil size={14} strokeWidth={1.8} /></button>
-                        {/* Share trip via WhatsApp */}
-                        <button
-                          className="btn-icon"
-                          title="Share trip on WhatsApp"
-                          onClick={() => {
-                            const url = `${import.meta.env.VITE_APP_URL || window.location.origin}/trip/${b.id}`;
-                            const msg = `Hi ${b.customerName}! 🚗 Your trip is confirmed.\n\n📍 ${b.pickup} → ${b.destination}\n📅 ${b.tripDate ? new Date(b.tripDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}${b.tripTime ? ` at ${b.tripTime}` : ""}\n🚙 ${b.vehicleType || "Vehicle"}${b.vehicleNumber ? ` · ${b.vehicleNumber}` : ""}${b.driverName ? `\n👤 Driver: ${b.driverName}${b.driverPhone ? ` · ${b.driverPhone}` : ""}` : ""}${b.fare ? `\n💰 Fare: ₹${Number(b.fare).toLocaleString("en-IN")}` : ""}\n\n🔗 View details: ${url}\n\n— Driveast Team`;
-                            window.open(`https://wa.me/${b.customerPhone}?text=${encodeURIComponent(msg)}`, "_blank");
-                          }}
-                          style={{ background: "#dcfce7", color: "#16a34a" }}
-                        >
-                          <Share2 size={14} strokeWidth={2} />
-                        </button>
-                        {/* Send email */}
-                        <button
-                          className="btn-icon"
-                          title={b.customerEmail ? "Send trip email" : "No email on file — edit booking to add"}
-                          onClick={async () => {
-                            if (!isEmailConfigured()) {
-                              showToast("EmailJS not configured. Add your keys to .env file.", "error");
-                              return;
-                            }
-                            setEmailTarget(b);
-                          }}
-                          style={{ background: "#dbeafe", color: "#2563eb", opacity: 1 }}
-                        >
-                          <Mail size={14} strokeWidth={2} />
-                        </button>
+                        <button className="btn-icon" title="Share trip on WhatsApp" onClick={() => { const url = `${import.meta.env.VITE_APP_URL || window.location.origin}/trip/${b.id}`; const msg = `Hi ${b.customerName}! 🚗 Your trip is confirmed.\n\n📍 ${b.pickup} → ${b.destination}\n📅 ${b.tripDate ? new Date(b.tripDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}${b.tripTime ? ` at ${b.tripTime}` : ""}\n🚙 ${b.vehicleType || "Vehicle"}${b.vehicleNumber ? ` · ${b.vehicleNumber}` : ""}${b.driverName ? `\n👤 Driver: ${b.driverName}${b.driverPhone ? ` · ${b.driverPhone}` : ""}` : ""}${b.fare ? `\n💰 Fare: ₹${Number(b.fare).toLocaleString("en-IN")}` : ""}\n\n🔗 View details: ${url}\n\n— Driveast Team`; window.open(`https://wa.me/${b.customerPhone}?text=${encodeURIComponent(msg)}`, "_blank"); }} style={{ background: "#dcfce7", color: "#16a34a" }}><Share2 size={14} strokeWidth={2} /></button>
+                        <button className="btn-icon" title="Send trip email" onClick={async () => { if (!isEmailConfigured()) { showToast("EmailJS not configured.", "error"); return; } setEmailTarget(b); }} style={{ background: "#dbeafe", color: "#2563eb" }}><Mail size={14} strokeWidth={2} /></button>
                         <ActionMenu booking={b} onEdit={(bk) => navigate(`/bookings/edit/${bk.id}`)} onDelete={setDeleteTarget} onStatusChange={handleStatusChange} onAssign={setAssignTarget} />
                       </div>
                     </td>
@@ -329,6 +295,57 @@ const Bookings = () => {
               </tbody>
             </table>
           </div>
+
+          {/* ── Mobile card list ── */}
+          <div className="mobile-card-list">
+            {filtered.map((b) => (
+              <div key={b.id} className="mobile-record-card">
+                <div className="mobile-record-top">
+                  <div className="mobile-record-customer">
+                    <div className="mobile-record-avatar">{b.customerName?.[0]?.toUpperCase()}</div>
+                    <div style={{ overflow: "hidden" }}>
+                      <p className="mobile-record-name">{b.customerName}</p>
+                      <p className="mobile-record-phone"><Phone size={10} strokeWidth={2} />{b.customerPhone || "—"}</p>
+                    </div>
+                  </div>
+                  <span className={`badge ${STATUS_BADGE[b.status] ?? "badge-neutral"}`}>{b.status}</span>
+                </div>
+                <div className="mobile-record-rows">
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">From</span>
+                    <span className="mobile-record-val" style={{ display: "flex", alignItems: "center", gap: 4 }}><MapPin size={10} strokeWidth={2} style={{ color: "var(--color-success)", flexShrink: 0 }} />{b.pickup || "—"}</span>
+                  </div>
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">To</span>
+                    <span className="mobile-record-val" style={{ display: "flex", alignItems: "center", gap: 4 }}><MapPin size={10} strokeWidth={2} style={{ color: "var(--color-danger)", flexShrink: 0 }} />{b.destination || "—"}</span>
+                  </div>
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">Date</span>
+                    <span className="mobile-record-val">{b.tripDate ? new Date(b.tripDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}{b.tripTime ? ` · ${b.tripTime}` : ""}</span>
+                  </div>
+                  <div className="mobile-record-row">
+                    <span className="mobile-record-label">Driver</span>
+                    <span className="mobile-record-val">{b.driverName || <button className="btn btn-secondary btn-sm" onClick={() => setAssignTarget(b)} style={{ gap: 4, height: 26 }}><User size={11} strokeWidth={2} />Assign</button>}</span>
+                  </div>
+                  {b.fare && (
+                    <div className="mobile-record-row">
+                      <span className="mobile-record-label">Fare</span>
+                      <span className="mobile-record-val" style={{ fontWeight: "var(--font-bold)" }}>₹{Number(b.fare).toLocaleString("en-IN")}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="mobile-record-footer">
+                  <div className="mobile-record-actions">
+                    <button className="btn-icon" title="Edit" onClick={() => navigate(`/bookings/edit/${b.id}`)}><Pencil size={14} strokeWidth={1.8} /></button>
+                    <button className="btn-icon" style={{ background: "#dcfce7", color: "#16a34a" }} title="Share on WhatsApp" onClick={() => { const url = `${import.meta.env.VITE_APP_URL || window.location.origin}/trip/${b.id}`; const msg = `Hi ${b.customerName}! Your trip from ${b.pickup} to ${b.destination} is confirmed.\n\n🔗 ${url}`; window.open(`https://wa.me/${b.customerPhone}?text=${encodeURIComponent(msg)}`, "_blank"); }}><Share2 size={14} strokeWidth={2} /></button>
+                    <button className="btn-icon" style={{ background: "#dbeafe", color: "#2563eb" }} title="Send email" onClick={() => { if (!isEmailConfigured()) { showToast("EmailJS not configured.", "error"); return; } setEmailTarget(b); }}><Mail size={14} strokeWidth={2} /></button>
+                    <ActionMenu booking={b} onEdit={(bk) => navigate(`/bookings/edit/${bk.id}`)} onDelete={setDeleteTarget} onStatusChange={handleStatusChange} onAssign={setAssignTarget} />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          </>
         )}
       </div>
 
